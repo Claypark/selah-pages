@@ -21,26 +21,23 @@
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
-    header {
-      text-align: center;
-      padding: 60px 24px 40px;
-      border-bottom: 1px solid var(--border);
-    }
-    header h1 {
+    nav { display: flex; justify-content: center; gap: 8px; padding: 16px 24px 0; }
+    nav a { padding: 10px 12px; font-size: 15px; color: var(--muted); }
+    html[lang=ko] nav a[lang=ko], html[lang=en] nav a[lang=en], html[lang=es] nav a[lang=es] { color: var(--text); font-weight: 700; }
+    html[lang=ko] [data-l]:not([data-l=ko]), html[lang=en] [data-l]:not([data-l=en]), html[lang=es] [data-l]:not([data-l=es]) { display: none; }
+    ul + p { margin-top: 20px; }
+    h1 {
       font-family: 'Georgia', 'Noto Serif KR', serif;
       font-size: 28px;
       font-weight: 500;
-      letter-spacing: -0.5px;
+      text-align: center;
     }
-    header p {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .app, .date { text-align: center; color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+    .mail { user-select: all; -webkit-user-select: all; }
     main {
       max-width: 680px;
       margin: 0 auto;
-      padding: 40px 24px 80px;
+      padding: 24px 24px 80px;
     }
     h2 {
       font-size: 18px;
@@ -49,26 +46,22 @@
       margin-bottom: 12px;
       color: var(--accent);
     }
+    h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
     p, li {
       font-size: 15px;
       color: var(--text);
       margin-bottom: 8px;
     }
-    ul, ol {
+    ul {
       padding-left: 20px;
       margin-bottom: 12px;
     }
     li { margin-bottom: 4px; }
-    .effective-date {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 6px 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 13px;
-      color: var(--muted);
-    }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     footer {
@@ -90,15 +83,34 @@
       }
     }
   </style>
+  <script>
+    // 앱과 같은 규칙: 휴대폰 언어가 한국어, 스페인어가 아니면 영어. 앱 1.1.6부터는 ?lang= 으로 고른 언어를 넘긴다.
+    var q = new URLSearchParams(location.search);
+    var l = (q.get('lang') || navigator.language).slice(0, 2).toLowerCase();
+    document.documentElement.lang = l === 'ko' || l === 'es' ? l : 'en';
+  </script>
 </head>
 <body>
-  <header>
-    <h1>이용약관</h1>
-    <p>Amen — Prayer Companion</p>
-    <span class="effective-date">시행일: 2026년 3월 10일</span>
-  </header>
-
+  <nav aria-label="Language">
+    <a lang="ko" href="?lang=ko">한국어</a>
+    <a lang="en" href="?lang=en">English</a>
+    <a lang="es" href="?lang=es">Español</a>
+  </nav>
   <main>
+  <article data-l="ko" lang="ko">
+    <h1>이용약관</h1>
+    <p class="app">Amen — Prayer Companion</p>
+    <p class="date">시행일: 2026년 12월 27일</p>
+
+    <h2>이번에 바뀐 점</h2>
+    <ul>
+      <li>문의 메일이 clpak@clpak.dev로 바뀌었습니다.</li>
+      <li>대표기도문을 서비스에 넣고, 지금은 없는 묵상 기록을 뺐습니다.</li>
+      <li>지금 판매하는 구독의 요금, 자동 갱신, 해지, 환불과 후원을 넣었습니다.</li>
+      <li>무료 이용 횟수와 서버의 하루 한도를 넣었습니다.</li>
+      <li>영어와 스페인어로도 읽을 수 있습니다.</li>
+    </ul>
+
     <p>
       본 이용약관(이하 "본 약관")은 Amen(이하 "본 앱")의 이용 조건과 절차,
       이용자와 개발자 간의 권리·의무 및 책임 사항을 규정합니다.
@@ -116,8 +128,9 @@
     <ol>
       <li><strong>오늘의 말씀</strong>: 매일 새로운 성경 구절을 제공합니다.</li>
       <li><strong>중보기도</strong>: 이용자가 입력한 내용을 바탕으로 AI가 중보기도와 관련 성경 구절을 생성합니다.</li>
+      <li><strong>대표기도문</strong>: 고른 예배와 길이, 적은 교회 상황을 바탕으로 AI가 예배에서 드릴 기도문을 씁니다. 앱 언어가 한국어일 때만 제공합니다.</li>
       <li><strong>기도 요청 관리</strong>: 이용자의 기도 제목을 기록하고 응답 여부를 관리할 수 있습니다.</li>
-      <li><strong>묵상</strong>: 성경 구절을 선택하여 묵상 내용을 기록할 수 있습니다.</li>
+      <li><strong>기도일지와 기도 기록</strong>: 받은 기도문과 기도한 날을 기기에 남기고 다시 볼 수 있습니다.</li>
       <li><strong>성경 읽기</strong>: 성경 전문을 읽고 구절을 공유할 수 있습니다.</li>
     </ol>
 
@@ -136,19 +149,20 @@
       <li>개발자는 시스템 점검, 장비 교체, 기술적 장애 등의 사유로 서비스를 일시 중단할 수 있습니다.</li>
       <li>개발자는 사전 공지 후 서비스의 전부 또는 일부를 변경하거나 종료할 수 있습니다.</li>
       <li>무료로 제공되는 서비스의 일부 또는 전부를 변경하거나 중단하는 경우, 관련 법령에 특별한 규정이 없는 한 별도의 보상을 하지 않습니다.</li>
+      <li>과도한 이용을 막기 위해 중보기도와 대표기도문에는 서버의 하루 한도가 있습니다. 한도는 기능마다 같은 인터넷 주소에서 50회이고, 전체 이용량이 많은 날에는 더 일찍 멈출 수 있으며, 구독 이용자에게도 적용됩니다.</li>
     </ul>
 
     <h2>제5조 (AI 생성 콘텐츠)</h2>
     <ul>
-      <li>중보기도 등 AI가 생성한 콘텐츠는 참고 목적으로 제공되며, 전문적인 상담이나 조언을 대체하지 않습니다.</li>
-      <li>AI 생성 콘텐츠의 정확성, 완전성, 적합성에 대해 개발자는 보증하지 않습니다.</li>
+      <li>중보기도, 대표기도문 등 AI가 생성한 콘텐츠는 참고 목적으로 제공되며, 전문적인 상담이나 조언을 대체하지 않습니다.</li>
+      <li>AI 생성 콘텐츠의 정확성, 완전성, 적합성에 대해 개발자는 보증하지 않습니다. 예배에서 쓰기 전에 내용을 확인해 주시기 바랍니다.</li>
       <li>AI 생성 콘텐츠에 의존하여 발생한 결과에 대해 개발자는 책임을 지지 않습니다.</li>
     </ul>
 
     <h2>제6조 (지적재산권)</h2>
     <ul>
       <li>본 앱의 디자인, 소스 코드, 로고 등 지적재산권은 개발자에게 귀속됩니다.</li>
-      <li>이용자가 입력하고 생성한 콘텐츠(기도 내용, 묵상 기록 등)에 대한 권리는 이용자에게 귀속됩니다.</li>
+      <li>이용자가 입력하고 생성한 콘텐츠(기도 내용, 기도일지 등)에 대한 권리는 이용자에게 귀속됩니다.</li>
       <li>성경 본문은 공개 도메인(Public Domain) 역본을 사용합니다.</li>
     </ul>
 
@@ -160,15 +174,35 @@
     </ul>
 
     <h2>제8조 (이용 요금)</h2>
-    <p>
-      본 앱은 무료로 제공됩니다. 향후 유료 서비스가 추가될 경우 사전에 공지합니다.
-    </p>
+    <h3>가. 무료 이용</h3>
+    <ul>
+      <li>본 앱은 무료로 내려받아 이용할 수 있습니다.</li>
+      <li>중보기도와 대표기도문은 합쳐서 하루 1회 무료이며, 영상 광고를 보면 그날 1회씩 더 이용할 수 있습니다.</li>
+    </ul>
+    <h3>나. 아멘 프리미엄 구독</h3>
+    <ul>
+      <li>구독 중에는 하루 1회 제한과 광고 없이 중보기도와 대표기도문을 이용할 수 있습니다. 제4조의 서버 하루 한도는 적용됩니다.</li>
+      <li>한국 요금은 월간 2,900원, 연간 24,000원입니다. 다른 나라의 요금은 결제 전 스토어 화면에 표시됩니다.</li>
+      <li>요금은 구매를 확인할 때 Google Play 또는 Apple 계정으로 청구됩니다.</li>
+      <li>구독은 해지하지 않으면 같은 기간으로 자동 갱신되고 요금이 다시 청구됩니다.</li>
+      <li>해지는 Google Play 또는 App Store의 구독 관리 화면에서 할 수 있습니다. 앱을 삭제해도 구독은 해지되지 않습니다. App Store에서는 갱신 24시간 전까지 해지해야 다음 요금이 청구되지 않습니다.</li>
+      <li>해지해도 이미 결제한 기간이 끝날 때까지 이용할 수 있습니다.</li>
+    </ul>
+    <h3>다. 후원</h3>
+    <ul>
+      <li>개발자에게 커피 사주기는 원하는 분만 하는 1회 결제이며 자동으로 다시 청구되지 않습니다. 한국 금액은 1,100원, 3,300원, 5,500원입니다.</li>
+      <li>후원해도 추가되는 기능은 없습니다.</li>
+    </ul>
+    <h3>라. 환불</h3>
+    <ul>
+      <li>환불은 결제한 Google Play 또는 App Store에 신청하며, 각 스토어의 정책과 관련 법령에 따릅니다.</li>
+    </ul>
 
     <h2>제9조 (약관의 변경)</h2>
     <ul>
       <li>개발자는 본 약관을 변경할 수 있으며, 변경된 약관은 본 페이지에 게시함으로써 효력이 발생합니다.</li>
       <li>중요한 변경 사항이 있는 경우 앱 내 공지를 통해 안내합니다.</li>
-      <li>변경된 약관에 동의하지 않는 이용자는 앱 이용을 중단하고 삭제할 수 있습니다.</li>
+      <li>변경된 약관에 동의하지 않는 이용자는 앱 이용을 중단하고 삭제할 수 있습니다. 구독 중이라면 스토어에서 구독도 해지해 주시기 바랍니다.</li>
     </ul>
 
     <h2>제10조 (준거법 및 관할)</h2>
@@ -182,14 +216,277 @@
     <ul>
       <li>앱 이름: Amen</li>
       <li>개발자: Claypark</li>
-      <li>이메일: <a href="mailto:claypark12@gmail.com">claypark12@gmail.com</a></li>
+      <li>이메일: <span class="mail">clpak@clpak.dev</span></li>
     </ul>
+  </article>
+  <article data-l="en" lang="en">
+    <h1>Terms of Service</h1>
+    <p class="app">Amen — Prayer Companion</p>
+    <p class="date">Effective date: December 27, 2026</p>
+
+    <h2>What changed</h2>
+    <ul>
+      <li>Our contact email is now clpak@clpak.dev.</li>
+      <li>We added representative prayers and removed devotion notes, which the App no longer offers.</li>
+      <li>We added prices, automatic renewal, cancellation, and refunds for the subscriptions we sell today, and one-time support.</li>
+      <li>We added the free daily use and the server's daily limits.</li>
+      <li>These terms are now available in English and Spanish.</li>
+    </ul>
+
+    <p>
+      These Terms of Service (the "Terms") set out the conditions for using Amen (the "App")
+      and the rights, duties, and responsibilities of you and the developer.
+      By installing or using the App, you agree to these Terms.
+    </p>
+
+    <h2>Article 1 (Purpose)</h2>
+    <p>
+      The purpose of these Terms is to define the rights, duties, and responsibilities
+      of you and the developer in relation to all services provided by the Amen app.
+    </p>
+
+    <h2>Article 2 (Services)</h2>
+    <p>The App provides the following services.</p>
+    <ol>
+      <li><strong>Today's verse</strong>: a new Bible verse each day.</li>
+      <li><strong>Intercessory prayer</strong>: AI creates an intercessory prayer and related Bible verses based on what you enter.</li>
+      <li><strong>Representative prayer</strong>: AI writes a prayer to be said in worship based on the service and length you choose and your church note. Available only when the App language is Korean.</li>
+      <li><strong>Prayer request management</strong>: record your prayer concerns and track whether they were answered.</li>
+      <li><strong>Prayer journal and prayer log</strong>: keep the prayers you received and the days you prayed on your device and look back at them.</li>
+      <li><strong>Bible reading</strong>: read the whole Bible and share verses.</li>
+    </ol>
+
+    <h2>Article 3 (Your responsibilities)</h2>
+    <p>You must not do any of the following.</p>
+    <ul>
+      <li>Use the App for illegal purposes</li>
+      <li>Disrupt the App's services or use them in an abnormal way</li>
+      <li>Enter content that infringes the rights of others or is offensive</li>
+      <li>Reverse engineer, decompile, or disassemble the App's software</li>
+      <li>Copy, distribute, or commercially use the App's content without permission</li>
+    </ul>
+
+    <h2>Article 4 (Limits and interruption of services)</h2>
+    <ul>
+      <li>The developer may temporarily suspend services for reasons such as system maintenance, equipment replacement, or technical failure.</li>
+      <li>The developer may change or end all or part of the services after giving prior notice.</li>
+      <li>If all or part of a free service is changed or discontinued, no separate compensation is provided unless the law requires it.</li>
+      <li>To prevent excessive use, the server has daily limits for intercessory and representative prayers. For each feature, the limit is 50 per internet address. On days with heavy overall use it may stop earlier. These limits also apply to subscribers.</li>
+    </ul>
+
+    <h2>Article 5 (AI-generated content)</h2>
+    <ul>
+      <li>AI-generated content such as intercessory and representative prayers is provided for reference and does not replace professional counseling or advice.</li>
+      <li>The developer does not guarantee the accuracy, completeness, or suitability of AI-generated content. Please check it before using it in worship.</li>
+      <li>The developer is not responsible for results arising from reliance on AI-generated content.</li>
+    </ul>
+
+    <h2>Article 6 (Intellectual property)</h2>
+    <ul>
+      <li>Intellectual property in the App, including its design, source code, and logo, belongs to the developer.</li>
+      <li>Rights to the content you enter and create (such as prayers and your prayer journal) belong to you.</li>
+      <li>The Bible text uses public domain translations.</li>
+    </ul>
+
+    <h2>Article 7 (Disclaimer)</h2>
+    <ul>
+      <li>The developer is not responsible for failure to provide services due to events beyond its control, such as natural disasters, war, or interruptions by telecommunications carriers.</li>
+      <li>The developer is not responsible for service problems caused by you.</li>
+      <li>The App is provided "AS IS" without warranties of any kind, including implied warranties of merchantability and fitness for a particular purpose.</li>
+    </ul>
+
+    <h2>Article 8 (Fees)</h2>
+    <h3>A. Free use</h3>
+    <ul>
+      <li>You can download and use the App for free.</li>
+      <li>Intercessory and representative prayers together are free once a day. Each video ad you watch adds one more use for that day.</li>
+    </ul>
+    <h3>B. Amen Premium subscription</h3>
+    <ul>
+      <li>While subscribed, you can use intercessory and representative prayers without the once-a-day limit and without ads. The server's daily limits in Article 4 still apply.</li>
+      <li>In Korea, the price is ₩2,900 per month or ₩24,000 per year. Prices in other countries are shown on the store screen before you pay.</li>
+      <li>Payment is charged to your Google Play or Apple account when you confirm the purchase.</li>
+      <li>Unless you cancel, the subscription renews automatically for the same period and you are charged again.</li>
+      <li>You can cancel on the subscription management screen of Google Play or the App Store. Deleting the App does not cancel the subscription. On the App Store, you must cancel at least 24 hours before renewal to avoid the next charge.</li>
+      <li>After you cancel, you can keep using the subscription until the end of the period you have paid for.</li>
+    </ul>
+    <h3>C. Support</h3>
+    <ul>
+      <li>Buying the developer a coffee is an optional one-time payment and is never charged again automatically. In Korea, the amounts are ₩1,100, ₩3,300, and ₩5,500.</li>
+      <li>Supporting the developer does not add any features.</li>
+    </ul>
+    <h3>D. Refunds</h3>
+    <ul>
+      <li>Request refunds from the store where you paid, Google Play or the App Store. Refunds follow each store's policy and applicable law.</li>
+    </ul>
+
+    <h2>Article 9 (Changes to these Terms)</h2>
+    <ul>
+      <li>The developer may change these Terms. Changes take effect when posted on this page.</li>
+      <li>Important changes are announced in the App.</li>
+      <li>If you do not agree to the changed Terms, you can stop using the App and delete it. If you have a subscription, please also cancel it in the store.</li>
+    </ul>
+
+    <h2>Article 10 (Governing law and jurisdiction)</h2>
+    <p>
+      These Terms are governed by the laws of the Republic of Korea.
+      Any dispute related to the services is subject to the exclusive jurisdiction of the court with authority over the developer's address.
+    </p>
+
+    <h2>Article 11 (Contact)</h2>
+    <p>If you have questions about using the service, please contact us.</p>
+    <ul>
+      <li>App name: Amen</li>
+      <li>Developer: Claypark</li>
+      <li>Email: <span class="mail">clpak@clpak.dev</span></li>
+    </ul>
+  </article>
+  <article data-l="es" lang="es">
+    <h1>Términos de servicio</h1>
+    <p class="app">Amen — Prayer Companion</p>
+    <p class="date">Fecha de entrada en vigor: 27 de diciembre de 2026</p>
+
+    <h2>Qué ha cambiado</h2>
+    <ul>
+      <li>Nuestro correo de contacto ahora es clpak@clpak.dev.</li>
+      <li>Añadimos la oración representativa y quitamos las notas devocionales, que la Aplicación ya no ofrece.</li>
+      <li>Añadimos los precios, la renovación automática, la cancelación y los reembolsos de las suscripciones que vendemos hoy, y el apoyo de pago único.</li>
+      <li>Añadimos el uso gratuito diario y los límites diarios del servidor.</li>
+      <li>Estos términos ya están disponibles en inglés y español.</li>
+    </ul>
+
+    <p>
+      Estos Términos de servicio (los "Términos") establecen las condiciones de uso de Amen (la "Aplicación")
+      y los derechos, obligaciones y responsabilidades entre tú y el desarrollador.
+      Al instalar o usar la Aplicación, aceptas estos Términos.
+    </p>
+
+    <h2>Artículo 1 (Objeto)</h2>
+    <p>
+      Estos Términos tienen por objeto definir los derechos, obligaciones y responsabilidades
+      entre tú y el desarrollador en relación con todos los servicios de la aplicación Amen.
+    </p>
+
+    <h2>Artículo 2 (Servicios)</h2>
+    <p>La Aplicación ofrece los siguientes servicios.</p>
+    <ol>
+      <li><strong>Versículo de hoy</strong>: un versículo nuevo cada día.</li>
+      <li><strong>Oración intercesora</strong>: la IA crea una oración intercesora y versículos relacionados a partir de lo que escribes.</li>
+      <li><strong>Oración representativa</strong>: la IA escribe una oración para el culto según el culto y la duración que elijas y tu nota sobre la iglesia. Solo está disponible cuando el idioma de la Aplicación es el coreano.</li>
+      <li><strong>Gestión de peticiones</strong>: registra tus motivos de oración y si fueron respondidos.</li>
+      <li><strong>Diario y registro de oración</strong>: guarda en tu dispositivo las oraciones recibidas y los días en que oraste, y vuelve a verlos.</li>
+      <li><strong>Lectura de la Biblia</strong>: lee la Biblia completa y comparte versículos.</li>
+    </ol>
+
+    <h2>Artículo 3 (Tus obligaciones)</h2>
+    <p>No debes realizar ninguna de estas acciones.</p>
+    <ul>
+      <li>Usar la Aplicación con fines ilegales</li>
+      <li>Interferir en los servicios de la Aplicación o usarlos de forma anormal</li>
+      <li>Introducir contenido que vulnere los derechos de otras personas o resulte ofensivo</li>
+      <li>Aplicar ingeniería inversa, descompilar o desensamblar el software de la Aplicación</li>
+      <li>Copiar, distribuir o usar con fines comerciales el contenido de la Aplicación sin permiso</li>
+    </ul>
+
+    <h2>Artículo 4 (Límites e interrupción de los servicios)</h2>
+    <ul>
+      <li>El desarrollador puede suspender temporalmente los servicios por motivos como mantenimiento del sistema, sustitución de equipos o fallos técnicos.</li>
+      <li>El desarrollador puede cambiar o finalizar todos los servicios o parte de ellos con aviso previo.</li>
+      <li>Si se cambia o interrumpe todo o parte de un servicio gratuito, no se ofrece una compensación aparte, salvo que la ley lo exija.</li>
+      <li>Para evitar el uso excesivo, el servidor tiene límites diarios para las oraciones intercesoras y representativas. En cada función, el límite es de 50 por dirección de internet. Los días de mucho uso general puede detenerse antes. Estos límites también se aplican a los suscriptores.</li>
+    </ul>
+
+    <h2>Artículo 5 (Contenido generado por IA)</h2>
+    <ul>
+      <li>El contenido generado por IA, como las oraciones intercesoras y representativas, se ofrece como referencia y no sustituye la consejería ni el asesoramiento profesional.</li>
+      <li>El desarrollador no garantiza la exactitud, integridad ni idoneidad del contenido generado por IA. Revísalo antes de usarlo en el culto.</li>
+      <li>El desarrollador no se responsabiliza de los resultados derivados de confiar en el contenido generado por IA.</li>
+    </ul>
+
+    <h2>Artículo 6 (Propiedad intelectual)</h2>
+    <ul>
+      <li>La propiedad intelectual de la Aplicación, incluidos el diseño, el código fuente y el logotipo, pertenece al desarrollador.</li>
+      <li>Los derechos sobre el contenido que introduces y creas (como tus oraciones y tu diario) te pertenecen.</li>
+      <li>El texto bíblico usa traducciones de dominio público.</li>
+    </ul>
+
+    <h2>Artículo 7 (Exención de responsabilidad)</h2>
+    <ul>
+      <li>El desarrollador no se responsabiliza de no poder prestar los servicios por causas de fuerza mayor, como desastres naturales, guerras o interrupciones de los operadores de telecomunicaciones.</li>
+      <li>El desarrollador no se responsabiliza de los problemas del servicio causados por ti.</li>
+      <li>La Aplicación se ofrece "TAL CUAL" (AS IS), sin garantías de ningún tipo, incluidas las garantías implícitas de comerciabilidad e idoneidad para un fin determinado.</li>
+    </ul>
+
+    <h2>Artículo 8 (Precios)</h2>
+    <h3>A. Uso gratuito</h3>
+    <ul>
+      <li>Puedes descargar y usar la Aplicación gratis.</li>
+      <li>Las oraciones intercesoras y representativas, en conjunto, son gratis una vez al día. Cada anuncio en video que veas añade un uso más para ese día.</li>
+    </ul>
+    <h3>B. Suscripción Amén Premium</h3>
+    <ul>
+      <li>Con la suscripción puedes usar las oraciones intercesoras y representativas sin el límite de una vez al día y sin anuncios. Se siguen aplicando los límites diarios del servidor del artículo 4.</li>
+      <li>En Corea, el precio es de ₩2,900 al mes o ₩24,000 al año. Los precios de otros países se muestran en la pantalla de la tienda antes de pagar.</li>
+      <li>El pago se carga a tu cuenta de Google Play o Apple cuando confirmas la compra.</li>
+      <li>Si no la cancelas, la suscripción se renueva automáticamente por el mismo período y se te vuelve a cobrar.</li>
+      <li>Puedes cancelarla en la pantalla de gestión de suscripciones de Google Play o App Store. Eliminar la Aplicación no cancela la suscripción. En App Store, debes cancelarla al menos 24 horas antes de la renovación para evitar el siguiente cobro.</li>
+      <li>Después de cancelarla, puedes seguir usándola hasta que termine el período que ya pagaste.</li>
+    </ul>
+    <h3>C. Apoyo</h3>
+    <ul>
+      <li>Invitar un café al desarrollador es un pago único y voluntario que no se vuelve a cobrar automáticamente. En Corea, los importes son ₩1,100, ₩3,300 y ₩5,500.</li>
+      <li>Apoyar al desarrollador no añade funciones.</li>
+    </ul>
+    <h3>D. Reembolsos</h3>
+    <ul>
+      <li>Solicita los reembolsos en la tienda donde pagaste, Google Play o App Store. Se rigen por la política de cada tienda y la ley aplicable.</li>
+    </ul>
+
+    <h2>Artículo 9 (Cambios en estos Términos)</h2>
+    <ul>
+      <li>El desarrollador puede cambiar estos Términos. Los cambios entran en vigor al publicarse en esta página.</li>
+      <li>Los cambios importantes se anuncian en la Aplicación.</li>
+      <li>Si no aceptas los Términos modificados, puedes dejar de usar la Aplicación y eliminarla. Si tienes una suscripción, cancélala también en la tienda.</li>
+    </ul>
+
+    <h2>Artículo 10 (Ley aplicable y jurisdicción)</h2>
+    <p>
+      Estos Términos se rigen por las leyes de la República de Corea.
+      Cualquier disputa relacionada con los servicios se someterá a la jurisdicción exclusiva del tribunal competente en el domicilio del desarrollador.
+    </p>
+
+    <h2>Artículo 11 (Contacto)</h2>
+    <p>Si tienes preguntas sobre el uso del servicio, escríbenos.</p>
+    <ul>
+      <li>Nombre de la aplicación: Amen</li>
+      <li>Desarrollador: Claypark</li>
+      <li>Correo: <span class="mail">clpak@clpak.dev</span></li>
+    </ul>
+  </article>
   </main>
 
   <footer>
-    <a href="index.html">홈</a>
-    <a href="privacy-policy.html">개인정보처리방침</a>
+    <a data-l="ko" lang="ko" href="index.html">홈</a>
+    <a data-l="ko" lang="ko" href="privacy-policy.html">개인정보처리방침</a>
+    <a data-l="en" lang="en" href="privacy-policy.html">Privacy Policy</a>
+    <a data-l="es" lang="es" href="privacy-policy.html">Política de privacidad</a>
     <p style="margin-top: 12px;">&copy; 2026 Amen. All rights reserved.</p>
   </footer>
+  <script>
+    var lang = document.documentElement.lang;
+    document.title = document.querySelector('[data-l=' + lang + '] h1').textContent + ' – Amen';
+    // 약관 화면이 메일 앱을 열 줄 아는 1.1.6부터 mail=1 을 붙인다. 1.1.5에서 누르면 오류 화면이 나서 그전에는 글자로 둔다.
+    if (q.get('mail') === '1') {
+      document.querySelectorAll('.mail').forEach(function (e) {
+        e.innerHTML = '<a href="mailto:' + e.textContent + '">' + e.textContent + '</a>';
+      });
+    }
+    document.querySelectorAll('nav a').forEach(function (a) {
+      q.set('lang', a.lang);
+      a.href = '?' + q;
+    });
+    q.set('lang', lang);
+    document.querySelectorAll('footer a').forEach(function (a) { a.href = a.getAttribute('href') + '?' + q; });
+  </script>
 </body>
 </html>
